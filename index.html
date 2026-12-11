@@ -9,16 +9,18 @@
 <body>
 <div class="container">
   <header class="header">
-    <h1 class="title">课程表</h1>
-    <div class="header-right">
+    <div class="header-left">
+      <h1 class="title">📅 我的课程表</h1>
       <span class="semester" id="semester"></span>
+    </div>
+    <div class="header-right">
       <span class="update-time" id="updateTime"></span>
-      <button class="btn-refresh" id="btnRefresh" title="刷新课程数据">刷新</button>
+      <button class="btn-refresh" id="btnRefresh">🔄 同步课表</button>
     </div>
   </header>
 
   <div class="schedule-wrapper" id="scheduleWrapper">
-    <!-- 周课表由 JS 动态渲染 -->
+    <div class="loading-hint">加载中...</div>
   </div>
 
   <div class="legend" id="legend"></div>
