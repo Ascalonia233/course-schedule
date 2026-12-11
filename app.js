@@ -406,6 +406,8 @@
     return '#' + (0x1000000 + (r << 16) + (g << 8) + b).toString(16).slice(1);
   }
   function fetchFirst(urls) {
+    // 本地单文件版：数据已内嵌，无需网络请求
+    if (window.__COURSE_DATA__) return Promise.resolve(window.__COURSE_DATA__);
     if (!urls.length) return Promise.reject(new Error('没有可用的数据文件'));
     return fetch(urls[0], { cache: 'no-store' }).then(function (res) {
       if (!res.ok) throw new Error('HTTP ' + res.status);
