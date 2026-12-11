@@ -104,6 +104,37 @@ body {
 .empty-title { font-size: 18px; font-weight: 700; color: var(--danger); margin-bottom: 8px; }
 .empty-sub { font-size: 13px; color: var(--text-secondary); }
 
+.btn-link {
+  display: inline-flex; align-items: center; padding: 9px 18px; border-radius: 24px;
+  background: #fff; color: var(--accent); font-size: 13px; font-weight: 600;
+  text-decoration: none; box-shadow: var(--shadow); transition: all var(--transition);
+}
+.btn-link:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(0,0,0,0.1); }
+
+.tt-wrap { display: flex; flex-direction: column; gap: 22px; }
+.tt-section { background: var(--card-bg); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px 20px; }
+.tt-section-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 14px; }
+.tt-section-name { font-size: 16px; font-weight: 700; color: var(--text); }
+.tt-section-sub { font-size: 12px; color: var(--text-secondary); }
+.tt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; }
+.tt-card {
+  display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 10px;
+  background: #f8f9fc; border: 1px solid #eef0f4;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.tt-card:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+.tt-no {
+  flex: 0 0 auto; width: 34px; height: 34px; border-radius: 9px;
+  background: linear-gradient(135deg, #6c5ce7, #a29bfe); color: #fff;
+  font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center;
+}
+.tt-time { display: flex; flex-direction: column; min-width: 0; }
+.tt-range { font-size: 14px; font-weight: 600; color: var(--text); }
+.tt-dash { margin: 0 2px; color: #b7bcc5; font-weight: 400; }
+.tt-dur { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+.tt-card.current { background: rgba(108,92,231,0.08); border-color: var(--accent); }
+.tt-card.current .tt-no { box-shadow: 0 0 0 3px rgba(108,92,231,0.18); }
+
 @media (max-width: 960px) {
   .container { padding: 16px 12px; }
   .title { font-size: 21px; }
