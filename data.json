@@ -1,0 +1,648 @@
+{
+  "demo": true,
+  "school": "示例大学",
+  "semester": "2026—2027 学年第一学期",
+  "semesterStart": "2026-09-01",
+  "lastUpdated": "2026-12-11 19:00",
+  "periods": [
+    {
+      "node": 1,
+      "startTime": "08:30",
+      "endTime": "09:15"
+    },
+    {
+      "node": 2,
+      "startTime": "09:20",
+      "endTime": "10:05"
+    },
+    {
+      "node": 3,
+      "startTime": "10:20",
+      "endTime": "11:05"
+    },
+    {
+      "node": 4,
+      "startTime": "11:10",
+      "endTime": "11:55"
+    },
+    {
+      "node": 5,
+      "startTime": "12:00",
+      "endTime": "13:00"
+    },
+    {
+      "node": 6,
+      "startTime": "13:10",
+      "endTime": "13:55"
+    },
+    {
+      "node": 7,
+      "startTime": "14:00",
+      "endTime": "14:45"
+    },
+    {
+      "node": 8,
+      "startTime": "14:50",
+      "endTime": "15:35"
+    },
+    {
+      "node": 9,
+      "startTime": "15:50",
+      "endTime": "16:35"
+    },
+    {
+      "node": 10,
+      "startTime": "16:40",
+      "endTime": "17:25"
+    },
+    {
+      "node": 11,
+      "startTime": "18:20",
+      "endTime": "19:05"
+    },
+    {
+      "node": 12,
+      "startTime": "19:10",
+      "endTime": "19:55"
+    }
+  ],
+  "courses": [
+    {
+      "id": 1,
+      "name": "管理学原理",
+      "teacher": "张伟",
+      "location": "教学楼A-101",
+      "dayOfWeek": 1,
+      "startPeriod": 1,
+      "endPeriod": 2,
+      "weeks": "2-4周,7-10周,12-17周",
+      "color": "#E74C3C"
+    },
+    {
+      "id": 2,
+      "name": "会计学基础",
+      "teacher": "李静",
+      "location": "教学楼A-102",
+      "dayOfWeek": 1,
+      "startPeriod": 3,
+      "endPeriod": 4,
+      "weeks": "2-4周,7-12周,17周",
+      "color": "#3498DB"
+    },
+    {
+      "id": 3,
+      "name": "会计学基础",
+      "teacher": "李静",
+      "location": "教学楼A-102",
+      "dayOfWeek": 1,
+      "startPeriod": 3,
+      "endPeriod": 4,
+      "weeks": "13-16周",
+      "color": "#3498DB"
+    },
+    {
+      "id": 4,
+      "name": "管理学原理",
+      "teacher": "张伟",
+      "location": "教学楼A-101",
+      "dayOfWeek": 1,
+      "startPeriod": 7,
+      "endPeriod": 8,
+      "weeks": "2-4周(双),8-16周(双)",
+      "color": "#E74C3C"
+    },
+    {
+      "id": 5,
+      "name": "组织行为学",
+      "teacher": "王强",
+      "location": "教学楼A-105",
+      "dayOfWeek": 1,
+      "startPeriod": 9,
+      "endPeriod": 10,
+      "weeks": "2-4周,7-14周,17周",
+      "color": "#2ECC71"
+    },
+    {
+      "id": 6,
+      "name": "组织行为学",
+      "teacher": "王强",
+      "location": "教学楼A-105",
+      "dayOfWeek": 1,
+      "startPeriod": 9,
+      "endPeriod": 10,
+      "weeks": "15-16周",
+      "color": "#2ECC71"
+    },
+    {
+      "id": 7,
+      "name": "人工智能导论",
+      "teacher": "赵敏",
+      "location": "教学楼A-108",
+      "dayOfWeek": 1,
+      "startPeriod": 11,
+      "endPeriod": 12,
+      "weeks": "2-4周,7-18周",
+      "color": "#F39C12"
+    },
+    {
+      "id": 8,
+      "name": "大学英语（2）",
+      "teacher": "陈晨",
+      "location": "教学楼A-203",
+      "dayOfWeek": 2,
+      "startPeriod": 1,
+      "endPeriod": 2,
+      "weeks": "第8周",
+      "color": "#9B59B6"
+    },
+    {
+      "id": 9,
+      "name": "经济法基础",
+      "teacher": "刘洋",
+      "location": "教学楼A-205",
+      "dayOfWeek": 2,
+      "startPeriod": 1,
+      "endPeriod": 2,
+      "weeks": "13-15周",
+      "color": "#1ABC9C"
+    },
+    {
+      "id": 10,
+      "name": "组织行为学",
+      "teacher": "王强",
+      "location": "教学楼A-207",
+      "dayOfWeek": 2,
+      "startPeriod": 3,
+      "endPeriod": 4,
+      "weeks": "2-4周(双),8-12周(双)",
+      "color": "#2ECC71"
+    },
+    {
+      "id": 11,
+      "name": "组织行为学",
+      "teacher": "王强",
+      "location": "教学楼A-207",
+      "dayOfWeek": 2,
+      "startPeriod": 3,
+      "endPeriod": 4,
+      "weeks": "14-16周(双)",
+      "color": "#2ECC71"
+    },
+    {
+      "id": 12,
+      "name": "大学语文",
+      "teacher": "孙悦",
+      "location": "教学楼A-301",
+      "dayOfWeek": 2,
+      "startPeriod": 3,
+      "endPeriod": 4,
+      "weeks": "3周,7-13周(单),17周",
+      "color": "#E67E22"
+    },
+    {
+      "id": 13,
+      "name": "大学语文",
+      "teacher": "孙悦",
+      "location": "教学楼A-301",
+      "dayOfWeek": 2,
+      "startPeriod": 3,
+      "endPeriod": 4,
+      "weeks": "第15周",
+      "color": "#E67E22"
+    },
+    {
+      "id": 14,
+      "name": "市场营销学",
+      "teacher": "周航",
+      "location": "教学楼A-303",
+      "dayOfWeek": 2,
+      "startPeriod": 7,
+      "endPeriod": 8,
+      "weeks": "第9周",
+      "color": "#8E44AD"
+    },
+    {
+      "id": 15,
+      "name": "经济法基础",
+      "teacher": "刘洋",
+      "location": "教学楼A-305",
+      "dayOfWeek": 2,
+      "startPeriod": 7,
+      "endPeriod": 8,
+      "weeks": "2-4周(双)",
+      "color": "#1ABC9C"
+    },
+    {
+      "id": 16,
+      "name": "经济法基础",
+      "teacher": "刘洋",
+      "location": "教学楼B-201",
+      "dayOfWeek": 2,
+      "startPeriod": 7,
+      "endPeriod": 8,
+      "weeks": "第17周",
+      "color": "#1ABC9C"
+    },
+    {
+      "id": 17,
+      "name": "经济法基础",
+      "teacher": "刘洋",
+      "location": "教学楼A-205",
+      "dayOfWeek": 2,
+      "startPeriod": 9,
+      "endPeriod": 10,
+      "weeks": "第10周",
+      "color": "#1ABC9C"
+    },
+    {
+      "id": 18,
+      "name": "管理学原理",
+      "teacher": "张伟",
+      "location": "教学楼A-101",
+      "dayOfWeek": 2,
+      "startPeriod": 9,
+      "endPeriod": 12,
+      "weeks": "第9周",
+      "color": "#E74C3C"
+    },
+    {
+      "id": 19,
+      "name": "艺术鉴赏",
+      "teacher": "吴迪",
+      "location": "教学楼B-202",
+      "dayOfWeek": 2,
+      "startPeriod": 9,
+      "endPeriod": 10,
+      "weeks": "第17周",
+      "color": "#16A085"
+    },
+    {
+      "id": 20,
+      "name": "大学语文",
+      "teacher": "孙悦",
+      "location": "教学楼B-204",
+      "dayOfWeek": 2,
+      "startPeriod": 11,
+      "endPeriod": 12,
+      "weeks": "12-13周",
+      "color": "#E67E22"
+    },
+    {
+      "id": 21,
+      "name": "统计学基础",
+      "teacher": "郑楠",
+      "location": "教学楼B-301",
+      "dayOfWeek": 3,
+      "startPeriod": 2,
+      "endPeriod": 4,
+      "weeks": "第11周",
+      "color": "#D35400"
+    },
+    {
+      "id": 22,
+      "name": "统计学基础",
+      "teacher": "郑楠",
+      "location": "教学楼A-207",
+      "dayOfWeek": 3,
+      "startPeriod": 2,
+      "endPeriod": 4,
+      "weeks": "第13周",
+      "color": "#D35400"
+    },
+    {
+      "id": 23,
+      "name": "统计学基础",
+      "teacher": "郑楠",
+      "location": "教学楼B-303",
+      "dayOfWeek": 3,
+      "startPeriod": 3,
+      "endPeriod": 4,
+      "weeks": "9-10周",
+      "color": "#D35400"
+    },
+    {
+      "id": 24,
+      "name": "统计学基础",
+      "teacher": "郑楠",
+      "location": "实训楼C-201",
+      "dayOfWeek": 3,
+      "startPeriod": 3,
+      "endPeriod": 4,
+      "weeks": "第14周",
+      "color": "#D35400"
+    },
+    {
+      "id": 25,
+      "name": "统计学基础",
+      "teacher": "郑楠",
+      "location": "教学楼B-301",
+      "dayOfWeek": 3,
+      "startPeriod": 3,
+      "endPeriod": 4,
+      "weeks": "第16周",
+      "color": "#D35400"
+    },
+    {
+      "id": 26,
+      "name": "体育选项（2）羽毛球",
+      "teacher": "冯雪",
+      "location": "实训楼C-202",
+      "dayOfWeek": 3,
+      "startPeriod": 3,
+      "endPeriod": 4,
+      "weeks": "2-4周,17周",
+      "color": "#E74C3C"
+    },
+    {
+      "id": 27,
+      "name": "统计学基础",
+      "teacher": "郑楠",
+      "location": "实训楼C-301",
+      "dayOfWeek": 3,
+      "startPeriod": 9,
+      "endPeriod": 10,
+      "weeks": "2-3周",
+      "color": "#D35400"
+    },
+    {
+      "id": 28,
+      "name": "管理学原理",
+      "teacher": "张伟",
+      "location": "教学楼A-101",
+      "dayOfWeek": 3,
+      "startPeriod": 9,
+      "endPeriod": 10,
+      "weeks": "第17周",
+      "color": "#E74C3C"
+    },
+    {
+      "id": 29,
+      "name": "市场营销学",
+      "teacher": "周航",
+      "location": "教学楼A-102",
+      "dayOfWeek": 4,
+      "startPeriod": 3,
+      "endPeriod": 4,
+      "weeks": "1-4周,6-12周",
+      "color": "#8E44AD"
+    },
+    {
+      "id": 30,
+      "name": "市场营销学",
+      "teacher": "周航",
+      "location": "实训楼C-301",
+      "dayOfWeek": 4,
+      "startPeriod": 3,
+      "endPeriod": 4,
+      "weeks": "13-16周",
+      "color": "#8E44AD"
+    },
+    {
+      "id": 31,
+      "name": "艺术鉴赏",
+      "teacher": "吴迪",
+      "location": "教学楼B-202",
+      "dayOfWeek": 4,
+      "startPeriod": 7,
+      "endPeriod": 8,
+      "weeks": "9-11周(单),12-16周",
+      "color": "#16A085"
+    },
+    {
+      "id": 32,
+      "name": "体育俱乐部（4）健美操",
+      "teacher": "何俊",
+      "location": "实训楼C-302",
+      "dayOfWeek": 4,
+      "startPeriod": 9,
+      "endPeriod": 10,
+      "weeks": "1-4周,6-17周",
+      "color": "#3498DB"
+    },
+    {
+      "id": 33,
+      "name": "大学生心理健康",
+      "teacher": "徐莉",
+      "location": "实训楼C-305",
+      "dayOfWeek": 4,
+      "startPeriod": 11,
+      "endPeriod": 12,
+      "weeks": "9-11周(单),12-13周",
+      "color": "#2ECC71"
+    },
+    {
+      "id": 34,
+      "name": "大学英语（2）",
+      "teacher": "陈晨",
+      "location": "实训楼C-401",
+      "dayOfWeek": 5,
+      "startPeriod": 1,
+      "endPeriod": 2,
+      "weeks": "1-3周,6-8周",
+      "color": "#9B59B6"
+    },
+    {
+      "id": 35,
+      "name": "大学英语（2）",
+      "teacher": "陈晨",
+      "location": "实训楼C-401",
+      "dayOfWeek": 5,
+      "startPeriod": 1,
+      "endPeriod": 2,
+      "weeks": "9-16周",
+      "color": "#9B59B6"
+    },
+    {
+      "id": 36,
+      "name": "统计学基础",
+      "teacher": "郑楠",
+      "location": "实训楼C-402",
+      "dayOfWeek": 5,
+      "startPeriod": 3,
+      "endPeriod": 4,
+      "weeks": "第6周",
+      "color": "#D35400"
+    },
+    {
+      "id": 37,
+      "name": "统计学基础",
+      "teacher": "郑楠",
+      "location": "教学楼B-303",
+      "dayOfWeek": 5,
+      "startPeriod": 3,
+      "endPeriod": 4,
+      "weeks": "7-8周,11-12周",
+      "color": "#D35400"
+    },
+    {
+      "id": 38,
+      "name": "统计学基础",
+      "teacher": "郑楠",
+      "location": "教学楼B-303",
+      "dayOfWeek": 5,
+      "startPeriod": 3,
+      "endPeriod": 4,
+      "weeks": "13-15周(单)",
+      "color": "#D35400"
+    },
+    {
+      "id": 39,
+      "name": "大学英语（2）",
+      "teacher": "陈晨",
+      "location": "实训楼C-401",
+      "dayOfWeek": 5,
+      "startPeriod": 3,
+      "endPeriod": 4,
+      "weeks": "第9周",
+      "color": "#9B59B6"
+    },
+    {
+      "id": 40,
+      "name": "大学语文",
+      "teacher": "孙悦",
+      "location": "实训楼C-403",
+      "dayOfWeek": 5,
+      "startPeriod": 3,
+      "endPeriod": 4,
+      "weeks": "第10周",
+      "color": "#E67E22"
+    },
+    {
+      "id": 41,
+      "name": "大学语文",
+      "teacher": "孙悦",
+      "location": "实训楼C-305",
+      "dayOfWeek": 5,
+      "startPeriod": 3,
+      "endPeriod": 4,
+      "weeks": "第16周",
+      "color": "#E67E22"
+    },
+    {
+      "id": 42,
+      "name": "组织行为学",
+      "teacher": "王强",
+      "location": "体育馆一号场地",
+      "dayOfWeek": 5,
+      "startPeriod": 7,
+      "endPeriod": 8,
+      "weeks": "第3周",
+      "color": "#2ECC71"
+    },
+    {
+      "id": 43,
+      "name": "经济法基础",
+      "teacher": "刘洋",
+      "location": "体育馆二号场地",
+      "dayOfWeek": 5,
+      "startPeriod": 7,
+      "endPeriod": 8,
+      "weeks": "第12周",
+      "color": "#1ABC9C"
+    },
+    {
+      "id": 44,
+      "name": "大学语文",
+      "teacher": "孙悦",
+      "location": "教学楼B-204",
+      "dayOfWeek": 5,
+      "startPeriod": 9,
+      "endPeriod": 10,
+      "weeks": "1-3周,6-10周,12-13周",
+      "color": "#E67E22"
+    },
+    {
+      "id": 45,
+      "name": "大学语文",
+      "teacher": "孙悦",
+      "location": "教学楼B-204",
+      "dayOfWeek": 5,
+      "startPeriod": 9,
+      "endPeriod": 10,
+      "weeks": "14-16周",
+      "color": "#E67E22"
+    },
+    {
+      "id": 46,
+      "name": "会计学基础",
+      "teacher": "李静",
+      "location": "田径场东区",
+      "dayOfWeek": 5,
+      "startPeriod": 11,
+      "endPeriod": 12,
+      "weeks": "第2周",
+      "color": "#3498DB"
+    },
+    {
+      "id": 47,
+      "name": "组织行为学",
+      "teacher": "王强",
+      "location": "教学楼A-207",
+      "dayOfWeek": 6,
+      "startPeriod": 3,
+      "endPeriod": 4,
+      "weeks": "第6周",
+      "color": "#2ECC71"
+    },
+    {
+      "id": 48,
+      "name": "管理学原理",
+      "teacher": "张伟",
+      "location": "教学楼A-101",
+      "dayOfWeek": 7,
+      "startPeriod": 1,
+      "endPeriod": 2,
+      "weeks": "第3周",
+      "color": "#E74C3C"
+    },
+    {
+      "id": 49,
+      "name": "会计学基础",
+      "teacher": "李静",
+      "location": "教学楼A-102",
+      "dayOfWeek": 7,
+      "startPeriod": 3,
+      "endPeriod": 4,
+      "weeks": "第3周",
+      "color": "#3498DB"
+    },
+    {
+      "id": 50,
+      "name": "组织行为学",
+      "teacher": "王强",
+      "location": "教学楼A-105",
+      "dayOfWeek": 7,
+      "startPeriod": 9,
+      "endPeriod": 10,
+      "weeks": "第3周",
+      "color": "#2ECC71"
+    },
+    {
+      "id": 51,
+      "name": "人工智能导论",
+      "teacher": "赵敏",
+      "location": "教学楼A-108",
+      "dayOfWeek": 7,
+      "startPeriod": 11,
+      "endPeriod": 12,
+      "weeks": "第3周",
+      "color": "#F39C12"
+    }
+  ],
+  "others": [
+    {
+      "name": "商务英语听说",
+      "teacher": "马涛",
+      "totalWeeks": 16,
+      "weeks": "2-17周",
+      "note": "无"
+    },
+    {
+      "name": "图书馆信息素养",
+      "teacher": "张伟",
+      "totalWeeks": 16,
+      "weeks": "2-17周",
+      "note": "无"
+    }
+  ]
+}
