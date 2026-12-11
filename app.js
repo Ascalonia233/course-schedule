@@ -387,7 +387,12 @@
     allPeriods = data.periods || [];
     allOthers = data.others || [];
 
-    selectedWeek = currentWeek ? currentWeek : 'all';
+    // 支持 index.html?week=15 / ?week=all 直接定位，便于分享与截图
+    var wanted = null;
+    try { wanted = new URLSearchParams(window.location.search).get('week'); } catch (e) { wanted = null; }
+    if (wanted === 'all') selectedWeek = 'all';
+    else if (wanted && +wanted >= 1 && +wanted <= maxWeek) selectedWeek = +wanted;
+    else selectedWeek = currentWeek ? currentWeek : 'all';
     renderOthers(allOthers);
     applyFilter();
   }

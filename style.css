@@ -179,3 +179,18 @@ body {
   .course-card .course-name { font-size: 11px; }
   .course-card .course-info { font-size: 9px; }
 }
+
+/* 演示声明 */
+.disclaimer {
+  margin-top: 22px;
+  padding: 14px 16px;
+  border: 1px dashed #d5dae3;
+  border-radius: 10px;
+  background: #f8f9fb;
+  color: #6b7280;
+  font-size: 12.5px;
+  line-height: 1.75;
+}
+.disclaimer p { margin: 0; }
+.disclaimer p + p { margin-top: 6px; }
+.disclaimer strong { color: #4b5563; font-weight: 600; }
