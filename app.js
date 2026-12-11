@@ -96,7 +96,7 @@
       if (p === activeNode) pCell.classList.add('current');
       pCell.innerHTML =
         '<span class="p-num">' + p + '</span>' +
-        (info ? '<span class="p-time">' + escapeHTML(info.startTime) + '<br>' + escapeHTML(info.endTime) + '</span>' : '');
+        (info ? '<span class="p-time">' + escapeHTML(info.startTime) + '–' + escapeHTML(info.endTime) + '</span>' : '');
       grid.appendChild(pCell);
 
       for (var d = 0; d < 7; d++) {
