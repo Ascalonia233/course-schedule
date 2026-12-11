@@ -1,7 +1,7 @@
 // ============================================
 //  课程表 - 前端脚本
-//  数据优先级：data.local.json（本地真实） -> data.json（演示）
-//  卡片按网格锚点计算像素定位，宽度严格贴合所在格子
+//  数据优先级：data.local.json（本地真实） -> data.json（公开）
+//  支持按周查看：同一节次的多条记录（不同周次/教室）不会互相遮挡
 // ============================================
 
 (function () {
@@ -12,10 +12,17 @@
   const $semester = document.getElementById('semester');
   const $updateTime = document.getElementById('updateTime');
   const $legend = document.getElementById('legend');
+  const $others = document.getElementById('others');
+  const $weekBar = document.getElementById('weekBar');
   const $refreshBtn = document.getElementById('btnRefresh');
 
   let activeGrid = null;
-  let activeCourses = [];
+  let allCourses = [];
+  let allPeriods = [];
+  let allOthers = [];
+  let selectedWeek = 'all';
+  let currentWeek = null;
+  let maxWeek = 18;
 
   // ---- Tooltip ----
   let tooltipEl = null;
@@ -29,11 +36,19 @@
   }
   function showTooltip(evt, course) {
     var tip = ensureTooltip();
-    tip.innerHTML =
-      '<strong>' + escapeHTML(course.name) + '</strong>' +
-      '教师：' + escapeHTML(course.teacher) + '<br>' +
-      '地点：' + escapeHTML(course.location) + '<br>' +
-      '周次：' + escapeHTML(course.weeks);
+    var html = '<strong>' + escapeHTML(course.name) + '</strong>' +
+      '教师：' + escapeHTML(course.teacher) + '<br>';
+    if (course._entries && course._entries.length > 1) {
+      // 总览模式下合并了多条记录，这里逐条列出周次与教室
+      course._entries.forEach(function (e) {
+        html += '· ' + escapeHTML(e.weeks) + '｜' + escapeHTML(e.location) + '<br>';
+      });
+    } else {
+      html += '地点：' + escapeHTML(course.location) + '<br>' +
+        '周次：' + escapeHTML(course.weeks) + '<br>';
+    }
+    html += '节次：第 ' + course.startPeriod + '–' + course.endPeriod + ' 节';
+    tip.innerHTML = html;
     tip.classList.add('show');
     moveTooltip(evt);
   }
@@ -61,6 +76,51 @@
       if (!isNaN(s) && !isNaN(e) && n >= s && n <= e) return periods[i].node;
     }
     return -1;
+  }
+
+  // ---- 周次解析：2-4周,7-10周(单),第13周 ----
+  function parseWeeks(text) {
+    var set = {};
+    var s = String(text || '').replace(/\s/g, '');
+    s.split(/[,，;；]/).forEach(function (part) {
+      var m = part.match(/^第(\d+)周/);
+      if (m) { set[+m[1]] = true; return; }
+      m = part.match(/^(\d+)-(\d+)周(?:\((单|双)\))?/);
+      if (m) {
+        var a = +m[1], b = +m[2], parity = m[3];
+        for (var w = a; w <= b; w++) {
+          if (parity === '单' && w % 2 === 0) continue;
+          if (parity === '双' && w % 2 === 1) continue;
+          set[w] = true;
+        }
+        return;
+      }
+      m = part.match(/^(\d+)周/);
+      if (m) set[+m[1]] = true;
+    });
+    return set;
+  }
+  function courseWeeks(c) {
+    if (!c._weeks) c._weeks = parseWeeks(c.weeks);
+    return c._weeks;
+  }
+  function isCourseVisible(c) {
+    if (selectedWeek === 'all') return true;
+    var w = courseWeeks(c);
+    var keys = Object.keys(w);
+    if (!keys.length) return true; // 周次无法识别时不过滤，避免漏课
+    return !!w[selectedWeek];
+  }
+  function computeWeek(startStr) {
+    if (!startStr) return null;
+    var start = new Date(startStr + 'T00:00:00');
+    if (isNaN(start.getTime())) return null;
+    var now = new Date();
+    var a = new Date(start.getFullYear(), start.getMonth(), start.getDate());
+    var b = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var days = Math.floor((b - a) / 86400000);
+    if (days < 0) return null;
+    return Math.floor(days / 7) + 1;
   }
 
   // ---- Grid ----
@@ -111,11 +171,12 @@
     return grid;
   }
 
-  // ---- Cards (created once, positioned by measured anchor cells) ----
+  // ---- Cards ----
   function createCards(grid, courses) {
     courses.forEach(function (c) {
       var card = document.createElement('div');
       card.className = 'course-card';
+      card.dataset.id = '' + c.id;
       card.dataset.day = '' + (c.dayOfWeek - 1);
       card.dataset.start = '' + c.startPeriod;
       card.dataset.end = '' + c.endPeriod;
@@ -133,22 +194,151 @@
     });
   }
 
+  // 同一天内按时间区间分配“泳道”，同一时段的多条记录并排显示
   function layoutCards() {
     if (!activeGrid) return;
     var gr = activeGrid.getBoundingClientRect();
     var pad = 2;
+    var gap = 3;
+    var visible = [];
+
     activeGrid.querySelectorAll('.course-card').forEach(function (card) {
-      var day = card.dataset.day, start = card.dataset.start, end = card.dataset.end;
-      var a = activeGrid.querySelector('.day-cell[data-day="' + day + '"][data-period="' + start + '"]');
-      var b = activeGrid.querySelector('.day-cell[data-day="' + day + '"][data-period="' + end + '"]');
-      if (!a || !b) return;
-      var ar = a.getBoundingClientRect();
-      var br = b.getBoundingClientRect();
-      card.style.left = (ar.left - gr.left + pad) + 'px';
-      card.style.top = (ar.top - gr.top + pad) + 'px';
-      card.style.width = (ar.width - pad * 2) + 'px';
-      card.style.height = (br.bottom - ar.top - pad * 2) + 'px';
+      if (card.style.display === 'none') return;
+      visible.push(card);
     });
+
+    var byDay = {};
+    visible.forEach(function (card) {
+      var d = card.dataset.day;
+      (byDay[d] = byDay[d] || []).push(card);
+    });
+
+    Object.keys(byDay).forEach(function (day) {
+      var list = byDay[day].sort(function (a, b) {
+        return (+a.dataset.start - +b.dataset.start) || (+b.dataset.end - +a.dataset.end);
+      });
+      var laneEnds = [];
+      list.forEach(function (card) {
+        var s = +card.dataset.start, e = +card.dataset.end;
+        var lane = -1;
+        for (var i = 0; i < laneEnds.length; i++) {
+          if (laneEnds[i] < s) { lane = i; break; }
+        }
+        if (lane < 0) { lane = laneEnds.length; laneEnds.push(e); }
+        else laneEnds[lane] = e;
+        card.dataset.lane = lane;
+      });
+
+      var laneCount = laneEnds.length;
+      list.forEach(function (card) {
+        var a = activeGrid.querySelector('.day-cell[data-day="' + day + '"][data-period="' + card.dataset.start + '"]');
+        var b = activeGrid.querySelector('.day-cell[data-day="' + day + '"][data-period="' + card.dataset.end + '"]');
+        if (!a || !b) return;
+        var ar = a.getBoundingClientRect();
+        var br = b.getBoundingClientRect();
+        var laneW = (ar.width - pad * 2 - gap * (laneCount - 1)) / laneCount;
+        var lane = +card.dataset.lane;
+        card.style.left = (ar.left - gr.left + pad + lane * (laneW + gap)) + 'px';
+        card.style.top = (ar.top - gr.top + pad) + 'px';
+        card.style.width = laneW + 'px';
+        card.style.height = (br.bottom - ar.top - pad * 2) + 'px';
+        card.classList.toggle('dense', laneW < 62);
+        card.classList.toggle('mini', br.bottom - ar.top < 46);
+      });
+    });
+  }
+
+  // ---- 周次选择 ----
+  function renderWeekBar() {
+    $weekBar.innerHTML = '';
+    var frag = document.createDocumentFragment();
+
+    function chip(value, label) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'week-chip' + (selectedWeek === value ? ' active' : '');
+      btn.textContent = label;
+      btn.addEventListener('click', function () {
+        selectedWeek = value;
+        applyFilter();
+      });
+      return btn;
+    }
+
+    var label = document.createElement('span');
+    label.className = 'week-label';
+    label.textContent = '周次';
+    frag.appendChild(label);
+
+    frag.appendChild(chip('all', '全部'));
+    for (var w = 1; w <= maxWeek; w++) {
+      var btn = chip(w, '' + w);
+      if (w === currentWeek) btn.classList.add('now');
+      if (w === currentWeek) btn.title = '本周';
+      frag.appendChild(btn);
+    }
+
+    if (currentWeek) {
+      var jump = document.createElement('button');
+      jump.type = 'button';
+      jump.className = 'week-now-btn';
+      jump.textContent = '回到本周（第' + currentWeek + '周）';
+      jump.addEventListener('click', function () { selectedWeek = currentWeek; applyFilter(); });
+      frag.appendChild(jump);
+    }
+
+    $weekBar.appendChild(frag);
+  }
+
+  // 全部周次总览：把同一天、同一节次、同一门课的多个周次记录合并成一张卡片
+  function mergeForOverview(courses) {
+    var map = {};
+    var list = [];
+    courses.forEach(function (c) {
+      var key = [c.dayOfWeek, c.startPeriod, c.endPeriod, c.name, c.teacher].join('|');
+      if (!map[key]) {
+        map[key] = {
+          id: 'm' + list.length,
+          name: c.name,
+          teacher: c.teacher,
+          color: c.color,
+          dayOfWeek: c.dayOfWeek,
+          startPeriod: c.startPeriod,
+          endPeriod: c.endPeriod,
+          _weeks: null,
+          _entries: [],
+          _locations: [],
+          _weekTexts: []
+        };
+        list.push(map[key]);
+      }
+      var m = map[key];
+      m._entries.push(c);
+      if (m._locations.indexOf(c.location) < 0) m._locations.push(c.location);
+      if (m._weekTexts.indexOf(c.weeks) < 0) m._weekTexts.push(c.weeks);
+    });
+    return list.map(function (m) {
+      m.location = m._locations.join(' / ');
+      m.weeks = m._weekTexts.join('；');
+      return m;
+    });
+  }
+
+  function applyFilter() {
+    var list = selectedWeek === 'all'
+      ? mergeForOverview(allCourses)
+      : allCourses.filter(isCourseVisible);
+
+    var grid = buildGrid(allPeriods);
+    createCards(grid, list);
+    $wrapper.innerHTML = '';
+    $wrapper.appendChild(grid);
+    activeGrid = grid;
+
+    renderWeekBar();
+    renderLegend(list);
+    layoutCards();
+    requestAnimationFrame(layoutCards);
   }
 
   function renderLegend(courses) {
@@ -159,6 +349,10 @@
       if (!seen[k]) { seen[k] = true; unique.push(c); }
     });
     $legend.innerHTML = '';
+    if (!unique.length) {
+      $legend.innerHTML = '<span class="legend-empty">本周没有课程</span>';
+      return;
+    }
     unique.forEach(function (c) {
       var item = document.createElement('div');
       item.className = 'legend-item';
@@ -167,22 +361,35 @@
     });
   }
 
+  function renderOthers(others) {
+    if (!$others) return;
+    if (!others || !others.length) { $others.innerHTML = ''; return; }
+    $others.innerHTML =
+      '<span class="others-label">其他课程（无固定节次）</span>' +
+      others.map(function (o) {
+        if (!o.name) return '<span class="others-item">' + escapeHTML(o.text) + '</span>';
+        return '<span class="others-item">' + escapeHTML(o.name) +
+          (o.teacher ? ' · ' + escapeHTML(o.teacher) : '') +
+          (o.weeks ? ' · ' + escapeHTML(o.weeks) : '') + '</span>';
+      }).join('');
+  }
+
   function render(data) {
     $semester.textContent = data.semester || '';
     $updateTime.textContent = data.lastUpdated ? ('更新于 ' + data.lastUpdated) : '';
 
-    var grid = buildGrid(data.periods);
-    createCards(grid, data.courses || []);
+    allCourses = (data.courses || []).map(function (c) { c._weeks = null; return c; });
+    maxWeek = 18;
+    allCourses.forEach(function (c) {
+      Object.keys(courseWeeks(c)).forEach(function (w) { maxWeek = Math.max(maxWeek, +w); });
+    });
+    currentWeek = computeWeek(data.semesterStart);
+    allPeriods = data.periods || [];
+    allOthers = data.others || [];
 
-    $wrapper.innerHTML = '';
-    $wrapper.appendChild(grid);
-    activeGrid = grid;
-    activeCourses = data.courses || [];
-
-    // 先按布局排一次，再在下一帧校准
-    layoutCards();
-    requestAnimationFrame(layoutCards);
-    renderLegend(activeCourses);
+    selectedWeek = currentWeek ? currentWeek : 'all';
+    renderOthers(allOthers);
+    applyFilter();
   }
 
   // ---- Helpers ----
@@ -220,7 +427,6 @@
       });
   }
 
-  // 窗口尺寸变化时重新贴合
   window.addEventListener('resize', function () { requestAnimationFrame(layoutCards); });
 
   $refreshBtn.addEventListener('click', function () { loadData(true); });

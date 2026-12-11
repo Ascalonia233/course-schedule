@@ -79,9 +79,17 @@ body {
   content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
   background: linear-gradient(180deg, rgba(255,255,255,0.2), transparent 60%); pointer-events: none;
 }
-.course-card .course-name { font-size: 12px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 2px; position: relative; z-index: 1; }
+.course-card .course-name {
+  font-size: 12px; font-weight: 700; color: #fff; line-height: 1.25; margin-bottom: 2px;
+  position: relative; z-index: 1; overflow: hidden; display: -webkit-box;
+  -webkit-line-clamp: 2; -webkit-box-orient: vertical; word-break: break-all;
+}
 .course-card .course-info { font-size: 10px; color: rgba(255,255,255,0.9); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; position: relative; z-index: 1; }
 .course-card .course-weeks { font-size: 9px; color: rgba(255,255,255,0.65); margin-top: 1px; position: relative; z-index: 1; }
+.course-card.dense .course-info, .course-card.dense .course-weeks { display: none; }
+.course-card.dense { padding: 5px 6px; }
+.course-card.mini { padding: 3px 5px; }
+.course-card.mini .course-name { font-size: 10px; -webkit-line-clamp: 1; margin-bottom: 0; }
 
 .tooltip {
   position: fixed; background: rgba(44,62,80,0.93); color: #fff; padding: 12px 16px;
@@ -95,6 +103,11 @@ body {
 .legend-item { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--text-secondary); background: var(--card-bg); padding: 6px 14px; border-radius: 20px; box-shadow: var(--shadow); transition: transform var(--transition); }
 .legend-item:hover { transform: translateY(-1px); }
 .legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+.legend-empty { font-size: 12px; color: var(--text-secondary); }
+
+.others { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.others-label { font-size: 12px; color: var(--text-secondary); }
+.others-item { font-size: 12px; color: var(--text); background: var(--card-bg); padding: 6px 13px; border-radius: 16px; box-shadow: var(--shadow); }
 
 .loading-hint { text-align: center; padding: 80px 20px; color: var(--text-secondary); font-size: 15px; }
 .loading-hint::before { content: ''; display: inline-block; width: 24px; height: 24px; border: 3px solid #e0e0e0; border-top-color: var(--accent); border-radius: 50%; animation: spin 0.6s linear infinite; margin-right: 10px; vertical-align: middle; }
@@ -110,6 +123,27 @@ body {
   text-decoration: none; box-shadow: var(--shadow); transition: all var(--transition);
 }
 .btn-link:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(0,0,0,0.1); }
+
+.week-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: -10px 0 18px; }
+.week-label { font-size: 12px; color: var(--text-secondary); margin-right: 4px; }
+.week-chip {
+  position: relative; min-width: 34px; height: 30px; padding: 0 8px; border: none; border-radius: 8px;
+  background: #fff; color: #5b626d; font-size: 12px; font-weight: 600; cursor: pointer;
+  box-shadow: var(--shadow); transition: all var(--transition);
+}
+.week-chip:hover { color: var(--accent); transform: translateY(-1px); }
+.week-chip.active { background: var(--accent); color: #fff; box-shadow: 0 4px 12px rgba(108,92,231,0.35); }
+.week-chip.now::after {
+  content: ''; position: absolute; top: 4px; right: 5px; width: 5px; height: 5px;
+  border-radius: 50%; background: var(--danger);
+}
+.week-chip.active.now::after { background: #fff; }
+.week-now-btn {
+  height: 30px; margin-left: 6px; padding: 0 13px; border: none; border-radius: 8px;
+  background: rgba(108,92,231,0.1); color: var(--accent); font-size: 12px; font-weight: 600; cursor: pointer;
+  transition: background var(--transition);
+}
+.week-now-btn:hover { background: rgba(108,92,231,0.18); }
 
 .tt-wrap { display: flex; flex-direction: column; gap: 22px; }
 .tt-section { background: var(--card-bg); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px 20px; }
